@@ -12,7 +12,9 @@ import {
 import { fetchProjectList } from '../../../../reducer/modules/project';
 import axios from 'axios';
 import ImportInterface from './ImportInterface';
-import { Input, Icon, Button, Modal, message, Tooltip, Tree, Form } from 'antd';
+import Icon from 'components/Icon';
+import { Form } from '@ant-design/compatible';
+import { Input, Button, Modal, message, Tooltip, Tree } from 'antd';
 import { arrayChangeIndex } from '../../../../common.js';
 import _ from 'underscore'
 

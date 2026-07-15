@@ -1,7 +1,8 @@
 import React, { PureComponent as Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Icon, Input, AutoComplete } from 'antd';
+import Icon from 'components/Icon';
+import { Input, AutoComplete } from 'antd';
 import './Search.scss';
 import { withRouter } from 'react-router';
 import axios from 'axios';

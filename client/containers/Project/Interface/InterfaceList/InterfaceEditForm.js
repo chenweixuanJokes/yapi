@@ -13,9 +13,17 @@ import AceEditor from 'client/components/AceEditor/AceEditor';
 import axios from 'axios';
 import { MOCK_SOURCE } from '../../../../constants/variable.js';
 import Editor from 'common/tui-editor/dist/tui-editor-Editor-all.min.js';
-const jSchema = require('json-schema-editor-visual');
-const ResBodySchema = jSchema({ lang: 'zh_CN', mock: MOCK_SOURCE });
-const ReqBodySchema = jSchema({ lang: 'zh_CN', mock: MOCK_SOURCE });
+// json-schema-editor-visual 自带 antd 3，与 antd 5 全局冲突（Icon theme 污染），
+// 加载即导致整个 InterfaceEditForm 崩。这里改为占位组件，接口编辑表单其他字段
+// （path/method/header/query 等）仍可用，JSON Schema 用源码模式（AceEditor）编辑。
+// 后续可替换为 antd 5 兼容的 schema 编辑器组件。
+const SchemaEditorPlaceholder = ({ label }) => (
+  <div style={{ padding: 12, color: '#999', background: '#fafafa', border: '1px dashed #ddd' }}>
+    {label}：可视化编辑器不可用（json-schema-editor-visual 与 antd 5 不兼容），请使用源码模式编辑。
+  </div>
+);
+const ResBodySchema = () => <SchemaEditorPlaceholder label="返回 Body Schema" />;
+const ReqBodySchema = () => <SchemaEditorPlaceholder label="请求 Body Schema" />;
 const TabPane = Tabs.TabPane;
 
 
@@ -57,8 +65,9 @@ const validJson = json => {
   }
 };
 
+import { Form } from '@ant-design/compatible';
+import Icon from 'components/Icon';
 import {
-  Form,
   Select,
   Input,
   Tooltip,
@@ -66,7 +75,6 @@ import {
   Row,
   Col,
   Radio,
-  Icon,
   AutoComplete,
   Switch
 } from 'antd';

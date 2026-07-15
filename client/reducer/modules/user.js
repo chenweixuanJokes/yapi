@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 
 // Actions
 const LOGIN = 'yapi/user/LOGIN';

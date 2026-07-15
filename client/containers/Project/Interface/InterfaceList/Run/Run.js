@@ -83,7 +83,7 @@ export default class Run extends Component {
   render() {
     const { currInterface, currProject } = this.props;
     const data = Object.assign({}, currInterface, {
-      env: currProject.env,
+      env: (currProject.env && currProject.env.length) ? currProject.env : [{name:'本地环境',domain:'',header:[]}],
       pre_script: currProject.pre_script,
       after_script: currProject.after_script
     });

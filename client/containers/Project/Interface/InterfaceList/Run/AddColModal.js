@@ -1,6 +1,7 @@
 import React, { PureComponent as Component } from 'react';
 import { connect } from 'react-redux';
-import { Modal, Collapse, Row, Col, Input, message, Button, Icon } from 'antd';
+import Icon from 'components/Icon';
+import { Modal, Collapse, Row, Col, Input, message, Button } from 'antd';
 import PropTypes from 'prop-types';
 import axios from 'axios';
 import { withRouter } from 'react-router';
@@ -47,7 +48,7 @@ export default class AddColModal extends Component {
   }
 
   UNSAFE_componentWillReceiveProps(nextProps) {
-    this.setState({ id: nextProps.interfaceColList[0]._id });
+    this.setState({ id: nextProps.interfaceColList[0] && nextProps.interfaceColList[0]._id });
     this.setState({ caseName: nextProps.caseName });
   }
 

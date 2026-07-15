@@ -50,7 +50,7 @@ export default (state = initialState, action) => {
 };
 
 // Action Creators
-import axios from 'axios';
+import axios from '../../application/api';
 import variable from '../../constants/variable';
 
 export function fetchNewsData(typeid, type, page, limit, selectValue) {

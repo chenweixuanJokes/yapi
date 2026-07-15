@@ -292,7 +292,8 @@ pluginModule = {
 };
 let pluginModuleList;
 try {
-  pluginModuleList = require('./plugin-module.js');
+  // Vite/ESM 不支持 require；插件模块本期不迁，置空
+  pluginModuleList = (typeof require === 'function') ? require('./plugin-module.js') : {};
 } catch (err) {
   pluginModuleList = {};
 }

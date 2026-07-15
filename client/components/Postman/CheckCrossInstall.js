@@ -2,7 +2,8 @@ import React from 'react';
 import { Alert } from 'antd';
 import PropTypes from 'prop-types';
 
-exports.initCrossRequest = function (fn) {
+// 检测 cross-request 浏览器插件是否就绪，每 500ms 轮询一次，最长 5 秒
+export function initCrossRequest(fn) {
   let startTime = 0;
   let _crossRequest = setInterval(() => {
     startTime += 500;
@@ -17,7 +18,7 @@ exports.initCrossRequest = function (fn) {
     }
   }, 500);
   return _crossRequest;
-};
+}
 
 CheckCrossInstall.propTypes = {
   hasPlugin: PropTypes.bool
@@ -35,14 +36,6 @@ function CheckCrossInstall(props) {
             <div>
               重要：当前的接口测试服务，需安装免费测试增强插件,仅支持 chrome
               浏览器，选择下面任意一种安装方式：
-              {/* <div>
-                <a
-                  target="blank"
-                  href="https://chrome.google.com/webstore/detail/cross-request/cmnlfmgbjmaciiopcgodlhpiklaghbok?hl=en-US"
-                >
-                  [Google 商店获取（需翻墙]
-                </a>
-              </div> */}
               <div>
                 <a target="blank" href="https://juejin.im/post/5e3bbd986fb9a07ce152b53d">
                   {' '}
@@ -59,3 +52,4 @@ function CheckCrossInstall(props) {
 }
 
 export default CheckCrossInstall;
+

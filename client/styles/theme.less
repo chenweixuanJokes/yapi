@@ -1,4 +1,6 @@
-@import '~antd/dist/antd.less';
+// antd 5 不再提供 antd/dist/antd.less（改用 CSS-in-JS token）；
+// 业务 less 中引用的 @primary-color 等变量在此本地定义，避免编译失败。
+// 主题色实际由 client/styles/theme.js 的 ConfigProvider token 控制。
 
 @ant-prefix             : ant;
 
@@ -13,22 +15,22 @@
 
 // Color used by default to control hover and active backgrounds and for
 // alert info backgrounds.
-@primary-1: color(~`colorPalette("@{primary-color}", 1)`);  // replace tint(@primary-color, 90%)
-@primary-2: color(~`colorPalette("@{primary-color}", 2)`);  // replace tint(@primary-color, 80%)
+@primary-1: lighten(@primary-color, 72%);  // replace tint(@primary-color, 90%)
+@primary-2: lighten(@primary-color, 54%);  // replace tint(@primary-color, 80%)
 // unused
-@primary-3: color(~`colorPalette("@{primary-color}", 3)`);
-@primary-4: color(~`colorPalette("@{primary-color}", 4)`);
+@primary-3: lighten(@primary-color, 36%);
+@primary-4: lighten(@primary-color, 18%);
 // Color used to control the text color in many active and hover states.
-@primary-5: color(~`colorPalette("@{primary-color}", 5)`);  // replace tint(@primary-color, 20%)
+@primary-5: lighten(@primary-color, 0%);  // replace tint(@primary-color, 20%)
 @primary-6: @primary-color;                                 // don't use, use @primary-color
 // Color used to control the text color of active buttons.
-@primary-7: color(~`colorPalette("@{primary-color}", 7)`);  // replace shade(@primary-color, 5%)
+@primary-7: darken(@primary-color, 16%);  // replace shade(@primary-color, 5%)
 // unused
-@primary-8: color(~`colorPalette("@{primary-color}", 8)`);
+@primary-8: darken(@primary-color, 24%);
 // unused
-@primary-9: color(~`colorPalette("@{primary-color}", 9)`);
+@primary-9: darken(@primary-color, 32%);
 // unused
-@primary-10: color(~`colorPalette("@{primary-color}", 10)`);
+@primary-10: darken(@primary-color, 40%);
 
 // Base Scaffolding Variables
 // ---

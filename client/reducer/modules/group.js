@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 
 // Actions
 const FETCH_GROUP_LIST = 'yapi/group/FETCH_GROUP_LIST';
@@ -58,15 +58,15 @@ export default (state = initialState, action) => {
       };
     }
     case FETCH_GROUP_MSG: {
-      console.log(action.payload)
-      // const {role,group_name,group_desc,} = action.payload.data.data
+      const d = action.payload.data.data;
+      const cf = (d && d.custom_field1) || {};
       return {
         ...state,
-        role: action.payload.data.data.role,
-        currGroup: action.payload.data.data,
+        role: d.role,
+        currGroup: d,
         field: {
-          name: action.payload.data.data.custom_field1.name,
-          enable: action.payload.data.data.custom_field1.enable
+          name: cf.name,
+          enable: cf.enable
         }
       };
     }
@@ -120,6 +120,14 @@ export function changeGroupMsg(param) {
 
 // 更新左侧的分组列表
 export function updateGroupList(param) {
+  return {
+    type: UPDATE_GROUP_LIST,
+    payload: param
+  };
+}
+
+// setGroupList：updateGroupList 的语义别名（部分组件用此名）
+export function setGroupList(param) {
   return {
     type: UPDATE_GROUP_LIST,
     payload: param

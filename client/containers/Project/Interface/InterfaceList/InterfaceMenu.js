@@ -11,7 +11,8 @@ import {
   initInterface
 } from '../../../../reducer/modules/interface.js';
 import { getProject } from '../../../../reducer/modules/project.js';
-import { Input, Icon, Button, Modal, message, Tree, Tooltip } from 'antd';
+import Icon from 'components/Icon';
+import { Input, Button, Modal, message, Tree, Tooltip } from 'antd';
 import AddInterfaceForm from './AddInterfaceForm';
 import AddInterfaceCatForm from './AddInterfaceCatForm';
 import axios from 'axios';
@@ -26,11 +27,12 @@ const TreeNode = Tree.TreeNode;
 const headHeight = 240; // menu顶部到网页顶部部分的高度
 
 @connect(
-  state => {
+  (state, ownProps) => {
     return {
       list: state.inter.list,
       inter: state.inter.curdata,
       curProject: state.project.currProject,
+      projectId: ownProps.match && ownProps.match.params && ownProps.match.params.id,
       expands: []
     };
   },
@@ -185,7 +187,8 @@ class InterfaceMenu extends Component {
     let params = {
       catid: this.state.curCatdata._id,
       name: data.name,
-      desc: data.desc
+      desc: data.desc,
+      project_id: data.project_id
     };
 
     axios.post('/api/interface/up_cat', params).then(res => {

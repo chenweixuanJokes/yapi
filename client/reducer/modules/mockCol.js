@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 
 // Actions
 const FETCH_MOCK_COL = 'yapi/mockCol/FETCH_MOCK_COL';

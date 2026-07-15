@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 import qs from 'qs';
 // Actions
 const INIT_INTERFACE_DATA = 'yapi/interface/INIT_INTERFACE_DATA';
@@ -109,8 +109,8 @@ export async function saveImportData(data) {
   };
 }
 
-export async function deleteInterfaceCatData(id) {
-  let result = await axios.post('/api/interface/del_cat', {catid: id});
+export async function deleteInterfaceCatData(id, projectId) {
+  let result = await axios.post('/api/interface/del_cat', {catid: id, project_id: projectId});
   return {
     type: DELETE_INTERFACE_CAT_DATA,
     payload: result

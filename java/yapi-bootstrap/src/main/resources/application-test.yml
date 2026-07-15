@@ -1,0 +1,22 @@
+spring:
+  flyway:
+    enabled: true
+    clean-disabled: false
+    locations: classpath:db/migration
+  datasource:
+    url: ${YAPI_TEST_PG_URL}
+    username: ${YAPI_TEST_PG_USER}
+    password: ${YAPI_TEST_PG_PASSWORD}
+yapi:
+  installed: true
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret-32
+  mail:
+    enabled: false
+  mock:
+    enabled: true
+    script-timeout-ms: 3000
+logging:
+  level:
+    root: WARN
+    dev.yapi: DEBUG

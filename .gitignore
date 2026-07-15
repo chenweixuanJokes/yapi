@@ -44,3 +44,12 @@ tsconfig.json
 client/plugin-module.js
 .vscode
 /iconfont
+
+# e2e / playwright
+e2e/.auth/
+playwright-report/
+test-results/
+playwright/.cache/
+
+# build 产物
+client/dist/

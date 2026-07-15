@@ -1,10 +1,10 @@
 import React, { PureComponent as Component } from 'react';
+import { Form } from '@ant-design/compatible';
+import Icon from 'components/Icon';
 import {
-  Form,
   Input,
   Switch,
   Select,
-  Icon,
   Tooltip,
   Button,
   Row,

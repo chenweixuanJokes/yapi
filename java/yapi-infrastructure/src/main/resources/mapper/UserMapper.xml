@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dev.yapi.infrastructure.persistence.mapper.UserMapper">
+
+    <resultMap id="UserPO" type="dev.yapi.infrastructure.persistence.entity.UserPO">
+        <id     property="id"        column="id"/>
+        <result property="username"  column="username"/>
+        <result property="password"  column="password"/>
+        <result property="email"     column="email"/>
+        <result property="passsalt"  column="passsalt"/>
+        <result property="study"     column="study"/>
+        <result property="role"      column="role"/>
+        <result property="type"      column="type"/>
+        <result property="addTime"   column="add_time"/>
+        <result property="upTime"    column="up_time"/>
+    </resultMap>
+
+    <sql id="cols">id, username, password, email, passsalt, study, role, type, add_time, up_time</sql>
+
+    <select id="findById" resultMap="UserPO">
+        SELECT <include refid="cols"/> FROM users WHERE id = #{id}
+    </select>
+
+    <select id="findByEmail" resultMap="UserPO">
+        SELECT <include refid="cols"/> FROM users WHERE email = CAST(#{email} AS varchar)
+    </select>
+
+    <select id="listAllForDebug" resultMap="UserPO">
+        SELECT <include refid="cols"/> FROM users
+    </select>
+
+    <select id="debugEmailInfo" resultType="java.util.LinkedHashMap">
+        SELECT id, email, LENGTH(email) AS email_len, PG_TYPEOF(email) AS email_type FROM users WHERE id = #{id}
+    </select>
+
+    <select id="countByEmail" resultType="long">
+        SELECT COUNT(*) FROM users WHERE email = #{email}
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM users
+    </select>
+
+    <select id="listWithPaging" resultMap="UserPO">
+        SELECT <include refid="cols"/> FROM users
+        ORDER BY id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="search" resultMap="UserPO">
+        SELECT <include refid="cols"/> FROM users
+        WHERE username ILIKE CONCAT('%', #{keyword}, '%')
+           OR email    ILIKE CONCAT('%', #{keyword}, '%')
+        ORDER BY id DESC
+        LIMIT 10
+    </select>
+
+    <select id="listAll" resultMap="UserPO">
+        SELECT <include refid="cols"/> FROM users ORDER BY id DESC
+    </select>
+
+    <insert id="insert" parameterType="dev.yapi.infrastructure.persistence.entity.UserPO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (username, password, email, passsalt, study, role, type, add_time, up_time)
+        VALUES (#{username}, #{password}, #{email}, #{passsalt},
+                COALESCE(#{study}, FALSE),
+                #{role}, #{type},
+                COALESCE(#{addTime}, EXTRACT(EPOCH FROM NOW())::bigint),
+                COALESCE(#{upTime}, EXTRACT(EPOCH FROM NOW())::bigint))
+    </insert>
+
+    <update id="update" parameterType="dev.yapi.infrastructure.persistence.entity.UserPO">
+        UPDATE users
+        SET username  = #{username},
+            email     = #{email},
+            passsalt  = #{passsalt},
+            study     = #{study},
+            role      = #{role},
+            type      = #{type},
+            up_time   = EXTRACT(EPOCH FROM NOW())::bigint
+        WHERE id = #{id}
+    </update>
+
+    <update id="updatePassword">
+        UPDATE users SET password = #{password}, up_time = EXTRACT(EPOCH FROM NOW())::bigint WHERE id = #{id}
+    </update>
+
+    <update id="updateStudy">
+        UPDATE users SET study = #{study}, up_time = EXTRACT(EPOCH FROM NOW())::bigint WHERE id = #{id}
+    </update>
+
+    <delete id="delete">
+        DELETE FROM users WHERE id = #{id}
+    </delete>
+
+</mapper>

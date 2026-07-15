@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 import variable from '../../constants/variable';
 import {htmlFilter} from '../../common';
 
@@ -22,6 +22,7 @@ const COPY_PROJECT_MSG = 'yapi/project/COPY_PROJECT_MSG';
 const PROJECT_GET_ENV = 'yapi/project/PROJECT_GET_ENV';
 const CHANGE_MEMBER_EMAIL_NOTICE = 'yapi/project/CHANGE_MEMBER_EMAIL_NOTICE';
 const GET_SWAGGER_URL_DATA = 'yapi/project/GET_SWAGGER_URL_DATA'
+const CHANGE_UPDATE_MODAL = 'yapi/project/CHANGE_UPDATE_MODAL';
 // Reducer
 const initialState = {
   isUpdateModalShow: false,
@@ -105,6 +106,14 @@ export default (state = initialState, action) => {
         ...state,
         swaggerUrlData: action.payload.data.data
       }
+    }
+    case CHANGE_UPDATE_MODAL: {
+      // payload: { isShow, index }
+      return {
+        ...state,
+        isUpdateModalShow: action.payload.isShow,
+        handleUpdateIndex: action.payload.index
+      };
     }
     default:
       return state;
@@ -333,5 +342,13 @@ export async function handleSwaggerUrlData(url) {
   return {
     type: GET_SWAGGER_URL_DATA,
     payload: axios.get('/api/project/swagger_url?url='+url)
+  };
+}
+
+// 控制"修改项目"弹窗显隐与当前编辑索引
+export function changeUpdateModal(isShow, index) {
+  return {
+    type: CHANGE_UPDATE_MODAL,
+    payload: { isShow, index }
   };
 }

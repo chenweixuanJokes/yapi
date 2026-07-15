@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
-import axios from 'axios';
-import { Alert, message } from 'antd';
+import { Alert } from 'antd';
 
 export default class Notify extends Component {
   constructor(props) {
@@ -12,13 +11,8 @@ export default class Notify extends Component {
   }
 
   componentDidMount() {
-    axios.get('https://www.easy-mock.com/mock/5c2851e3d84c733cb500c3b9/yapi/versions').then(req => {
-      if (req.status === 200) {
-        this.setState({ newVersion: req.data.data[0] });
-      } else {
-        message.error('无法获取新版本信息！');
-      }
-    });
+    // 自部署版本不检查官方版本更新：原 easy-mock 接口已失效，
+    // 且请求外部地址会触发 Network Error / 无法获取新版本信息 toast，影响登录体验。
   }
 
   render() {

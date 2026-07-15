@@ -1,7 +1,8 @@
 import React, { PureComponent as Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Icon, Modal, Input, message,Spin,  Row, Menu, Col, Popover, Tooltip } from 'antd';
+import Icon from 'components/Icon';
+import { Modal, Input, message, Spin, Row, Menu, Col, Popover, Tooltip } from 'antd';
 import { autobind } from 'core-decorators';
 import axios from 'axios';
 import { withRouter } from 'react-router-dom';
@@ -211,7 +212,7 @@ export default class GroupList extends Component {
     const { currGroup } = this.props;
     return (
       <div className="m-group">
-        {!this.props.study ? <div className="study-mask" /> : null}
+        {this.props.studyTip > 0 && !this.props.study ? <div className="study-mask" /> : null}
         <div className="group-bar">
           <div className="curr-group">
             <div className="curr-group-name">

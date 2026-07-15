@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 // Actions
 const FETCH_INTERFACE_COL_LIST = 'yapi/interfaceCol/FETCH_INTERFACE_COL_LIST';
 const FETCH_CASE_DATA = 'yapi/interfaceCol/FETCH_CASE_DATA';
@@ -117,4 +117,9 @@ export function setColData(data) {
     type: SET_COL_DATA,
     payload: data
   };
+}
+
+// fetchInterfaceCaseList：fetchCaseList 的语义别名（按集合 id 拉取用例列表）
+export function fetchInterfaceCaseList(colId) {
+  return fetchCaseList(colId);
 }

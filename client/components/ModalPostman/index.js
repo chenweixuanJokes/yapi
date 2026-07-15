@@ -1,7 +1,8 @@
 import React, { Component } from 'react';
 import PropTypes from 'prop-types';
 import './index.scss';
-import { Alert, Modal, Row, Col, Icon, Collapse, Input, Tooltip } from 'antd';
+import Icon from 'components/Icon';
+import { Alert, Modal, Row, Col, Collapse, Input, Tooltip } from 'antd';
 import MockList from './MockList.js';
 import MethodsList from './MethodsList.js';
 import VariablesSelect from './VariablesSelect.js';

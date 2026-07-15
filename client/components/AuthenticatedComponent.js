@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
+import { Spin } from 'antd';
 import { changeMenuItem } from '../reducer/modules/menu';
 
 export function requireAuthentication(Component) {
@@ -33,12 +34,20 @@ export function requireAuthentication(Component) {
     }
     checkAuth() {
       if (!this.props.isAuthenticated) {
+        // 有 token 但 isLogin 还未确定（checkLoginState 异步），先不跳转，等 isLogin 更新
+        if (typeof localStorage !== 'undefined' && localStorage.getItem('token')) {
+          return;
+        }
         this.props.history.push('/');
         this.props.changeMenuItem('/');
       }
     }
     render() {
-      return <div>{this.props.isAuthenticated ? <Component {...this.props} /> : null}</div>;
+      if (this.props.isAuthenticated) {
+        return <div><Component {...this.props} /></div>;
+      }
+      // 有 token 等 checkLoginState；无 token 已跳转
+      return <div style={{ textAlign: 'center', paddingTop: 100 }}><Spin /></div>;
     }
   };
 }

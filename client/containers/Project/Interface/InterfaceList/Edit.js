@@ -1,7 +1,38 @@
-import React, { PureComponent as Component } from 'react';
+import React, { PureComponent as Component, Suspense, lazy } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import InterfaceEditForm from './InterfaceEditForm.js';
+// lazy 加载：InterfaceEditForm 依赖 json-schema-editor-visual（自带 antd 3），
+// 静态 import 会让其图标注册进入首页 index chunk，与 antd 5 冲突报 "Unknown theme type"。
+// 懒加载后只有进入接口编辑页才加载该 chunk，首页/登录等不受影响。
+const InterfaceEditForm = lazy(() => import('./InterfaceEditForm.js'));
+
+// 局部 ErrorBoundary：InterfaceEditForm 内的 json-schema-editor-visual 自带 antd 3，
+// 与 antd 5 共存时部分场景可能渲染异常；崩时显示占位，不阻塞整个接口页。
+class EditFormBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false, error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+  componentDidCatch(error) {
+    // eslint-disable-next-line no-console
+    console.error('[InterfaceEditForm] 渲染异常:', error);
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div style={{ padding: 24, color: '#999' }}>
+          接口编辑表单加载失败（JSON Schema 编辑器组件与 antd 5 存在兼容问题）。
+          其他功能（接口列表/预览/Mock）正常可用。
+          <pre style={{ fontSize: 12, marginTop: 8 }}>{String(this.state.error && this.state.error.message)}</pre>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 import {
   updateInterfaceData,
   fetchInterfaceListMenu,
@@ -98,12 +129,15 @@ class InterfaceEdit extends Component {
     }, 3000);
 
     try {
+      const uid = (this.props.curdata && this.props.curdata.uid) || localStorage.getItem('uid') || '';
       s = new WebSocket(
         wsProtocol +
           '://' +
           domain +
-          '/api/interface/solve_conflict?id=' +
-          this.props.match.params.actionId
+          '/ws/interfaces/' +
+          this.props.match.params.actionId +
+          '/conflict?uid=' +
+          uid
       );
       s.onopen = () => {
         this.WebSocket = s;
@@ -185,12 +219,16 @@ class InterfaceEdit extends Component {
   };
 
   render() {
-    const { cat, basepath, switch_notice, tag } = this.props.currProject;
-    return (
+    if (!this.props.currProject) {
+      return <div style={{ textAlign: 'center', paddingTop: 100 }}>加载项目信息中...</div>;
+    }
+    const { cat, basepath, switch_notice, tag } = this.props.currProject;    return (
       <div className="interface-edit">
         {this.state.status === 1 ? (
+          <Suspense fallback={<div>加载中...</div>}>
+          <EditFormBoundary>
           <InterfaceEditForm
-            cat={cat}
+            cat={cat || []}
             mockUrl={this.state.mockUrl}
             basepath={basepath}
             noticed={switch_notice}
@@ -198,12 +236,16 @@ class InterfaceEdit extends Component {
             curdata={this.state.curdata}
             onTagClick={this.onTagClick}
           />
+          </EditFormBoundary>
+          </Suspense>
         ) : null}
         {this.state.status === 2 ? (
           <div style={{ textAlign: 'center', fontSize: '14px', paddingTop: '10px' }}>
-            <Link to={'/user/profile/' + this.state.curdata.uid}>
-              <b>{this.state.curdata.username}</b>
-            </Link>
+            {this.state.curdata && this.state.curdata.uid ? (
+              <Link to={'/user/profile/' + this.state.curdata.uid}>
+                <b>{this.state.curdata.username}</b>
+              </Link>
+            ) : null}
             <span>正在编辑该接口，请稍后再试...</span>
           </div>
         ) : null}

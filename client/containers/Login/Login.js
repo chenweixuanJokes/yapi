@@ -1,7 +1,9 @@
 import React, { PureComponent as Component } from 'react';
 import PropTypes from 'prop-types';
 import { connect } from 'react-redux';
-import { Form, Button, Input, Icon, message, Radio } from 'antd';
+import Icon from 'components/Icon';
+import { Form } from '@ant-design/compatible';
+import { Button, Input, message, Radio } from 'antd';
 import { loginActions, loginLdapActions } from '../../reducer/modules/user';
 import { withRouter } from 'react-router';
 const FormItem = Form.Item;
@@ -61,6 +63,13 @@ class Login extends Component {
         } else {
           this.props.loginActions(values).then(res => {
             if (res.payload.data.errcode == 0) {
+              const data = res.payload.data.data || {};
+              if (data.token) {
+                localStorage.setItem('token', data.token);
+              }
+              if (data.uid) {
+                localStorage.setItem('uid', String(data.uid));
+              }
               this.props.history.replace('/group');
               message.success('登录成功! ');
             }

@@ -93,7 +93,7 @@ export default (state = initialState, action) => {
 };
 
 // Action Creators
-import axios from 'axios';
+import axios from '../../application/api';
 
 export function pushInputValue(value) {
   return {

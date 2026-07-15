@@ -7,11 +7,12 @@
     "dev-copy-icon": "cp -r static/iconfont ./",
     "dev-server": " nodemon server/app.js dev -L",
     "install-server": " node server/install.js",
-    "dev-client": "npm run dev-copy-icon && ykit s -p 4000",
+    "dev-client": "npm run dev-copy-icon && vite",
     "dev": "npm run dev-server & npm run dev-client",
     "start": " node server/app.js",
     "test": "ava",
-    "build-client": "NODE_ENV=production ykit pack -m",
+    "e2e": "npx playwright test --config e2e/playwright.config.ts",
+    "build-client": "vite build",
     "npm-publish": "node ./npm-publish.js",
     "docs": "ydoc build"
   },
@@ -87,75 +88,53 @@
     "yapi-plugin-qsso": "^1.1.0"
   },
   "devDependencies": {
-    "antd": "3.2.2",
-    "anujs": "^1.2.6",
-    "assets-webpack-plugin": "^3.5.1",
+    "@ant-design/compatible": "^5.1.5",
+    "@ant-design/icons": "^5.5.1",
+    "@babel/core": "^7.29.7",
+    "@babel/plugin-proposal-class-properties": "^7.18.6",
+    "@babel/plugin-proposal-decorators": "^7.29.7",
+    "@babel/plugin-proposal-object-rest-spread": "^7.20.7",
+    "@babel/preset-react": "^7.29.7",
+    "@playwright/test": "^1.61.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "antd": "^5.21.0",
     "ava": "^0.22.0",
-    "babel": "^6.5.2",
-    "babel-core": "^6.8.0",
-    "babel-eslint": "^7.2.3",
-    "babel-loader": "^6.2.4",
-    "babel-plugin-import": "^1.3.1",
-    "babel-plugin-transform-decorators-legacy": "^1.3.4",
-    "babel-plugin-transform-object-rest-spread": "^6.8.0",
-    "babel-plugin-transform-runtime": "^6.9.0",
-    "babel-plugin-webpack-alias": "^2.1.2",
-    "babel-preset-es2015": "^6.9.0",
-    "babel-preset-react": "^6.5.0",
-    "babel-preset-stage-3": "^6.24.1",
-    "babel-register": "^6.9.0",
-    "babel-runtime": "^6.9.2",
     "brace": "^0.10.0",
     "buffer-shims": "^1.0.0",
-    "compression-webpack-plugin": "^1.0.0",
-    "copy-webpack-plugin": "^4.0.1",
     "core-decorators": "^0.17.0",
-    "css-loader": "^0.28.4",
     "eslint": "^3.19.0",
-    "eslint-loader": "^1.9.0",
     "eslint-plugin-import": "^2.2.0",
     "eslint-plugin-react": "^7.1.0",
-    "extract-text-webpack-plugin": "2.0.0",
     "ghooks": "^2.0.0",
-    "happypack": "^4.0.0-beta.5",
     "json-schema-editor-visual": "^1.0.23",
-    "less": "^2.7.2",
-    "less-loader": "^4.0.5",
+    "less": "^4.2.0",
     "markdown-it-include": "^1.0.0",
-    "node-sass": "^4.9.0",
     "nodemon": "^1.11.0",
     "prop-types": "^15.5.10",
     "rc-queue-anim": "^1.2.0",
     "rc-scroll-anim": "^1.0.7",
     "rc-tween-one": "^1.5.5",
-    "react": "^16.2.0",
+    "react": "^18.2.0",
     "react-dnd": "^2.5.1",
     "react-dnd-html5-backend": "^2.5.1",
-    "react-dom": "^16.2.0",
-    "react-redux": "^5.0.5",
+    "react-dom": "^18.2.0",
+    "react-redux": "^8.1.3",
     "react-router-dom": "^4.1.1",
-    "react-scripts": "1.0.10",
     "reactabular-dnd": "^8.9.0",
     "reactabular-table": "^8.9.0",
     "recharts": "^1.0.0-beta.0",
-    "redux": "^3.7.1",
+    "redux": "^4.2.1",
     "redux-devtools": "^3.4.0",
     "redux-devtools-dock-monitor": "^1.1.2",
     "redux-devtools-log-monitor": "^1.3.0",
     "redux-promise": "^0.5.3",
     "rewire": "^2.5.2",
-    "sass-loader": "^7.0.3",
-    "string-replace-webpack-plugin": "^0.1.3",
-    "style-loader": "^0.18.2",
+    "sass": "^1.77.0",
     "table-resolver": "^3.2.0",
     "validate-commit-msg": "^2.12.2",
-    "webpack": "^2.2.0",
-    "webpack-dev-middleware": "^1.12.0",
-    "webpack-node-externals": "^1.6.0",
-    "ydoc-plugin-img-view": "^1.0.1",
-    "ykit": "0.6.2",
-    "ykit-config-antd": "0.1.3",
-    "ykit-config-es6": "^1.1.0"
+    "vite": "^5.4.0",
+    "vite-plugin-node-polyfills": "^0.22.0",
+    "ydoc-plugin-img-view": "^1.0.1"
   },
   "config": {
     "ghooks": {
@@ -181,29 +160,6 @@
   "engines": {
     "node": ">= 7.6.0",
     "npm": ">= 4.1.2"
-  },
-  "babel": {
-    "presets": [
-      [
-        "es2015",
-        {
-          "loose": true,
-          "modules": "commonjs"
-        }
-      ],
-      "es2017",
-      "stage-0",
-      "react"
-    ],
-    "plugins": [
-      "transform-runtime",
-      [
-        "webpack-alias",
-        {
-          "config": "webpack.alias.js"
-        }
-      ]
-    ]
   },
   "ava": {
     "files": [

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dev.yapi.infrastructure.persistence.mapper.AvatarMapper">
+
+    <resultMap id="AvatarPO" type="dev.yapi.infrastructure.persistence.entity.AvatarPO">
+        <id     property="id"       column="id"/>
+        <result property="uid"      column="uid"/>
+        <result property="basecode" column="basecode"/>
+        <result property="type"     column="type"/>
+    </resultMap>
+
+    <select id="findByUid" resultMap="AvatarPO">
+        SELECT id, uid, basecode, type FROM avatar WHERE uid = #{uid}
+    </select>
+
+    <insert id="upsert" parameterType="dev.yapi.infrastructure.persistence.entity.AvatarPO">
+        INSERT INTO avatar (uid, basecode, type)
+        VALUES (#{uid}, #{basecode}, #{type})
+        ON CONFLICT (uid) DO UPDATE
+          SET basecode = EXCLUDED.basecode,
+              type     = EXCLUDED.type
+    </insert>
+
+</mapper>

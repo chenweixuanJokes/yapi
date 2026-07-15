@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios from '../../application/api';
 
 // Actions
 const GET_FOLLOW_LIST = 'yapi/follow/GET_FOLLOW_LIST';

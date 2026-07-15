@@ -1,0 +1,115 @@
+server:
+  port: 3000
+  servlet:
+    context-path: /
+spring:
+  application:
+    name: yapi-pro
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: jdbc:postgresql://${YAPI_PG_HOST:localhost}:${YAPI_PG_PORT:15433}/${YAPI_PG_DB:yapi}
+    username: ${YAPI_PG_USER:yapi}
+    password: ${YAPI_PG_PASSWORD:yapi}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  mail:
+    host: ${YAPI_MAIL_HOST:}
+    port: ${YAPI_MAIL_PORT:465}
+    username: ${YAPI_MAIL_USER:}
+    password: ${YAPI_MAIL_PASS:}
+    protocol: smtps
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+    default-encoding: UTF-8
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  web:
+    resources:
+      # 兼容前端 Vite 构建产物（client/dist），供 e2e 和单体部署用
+      # 路径相对 JVM 工作目录；surefire/manual 启动时统一 cwd=项目根（yapi-pro/）
+      static-locations:
+        - classpath:/static/
+        - classpath:/public/
+        - file:client/dist/
+
+mybatis:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: dev.yapi.infrastructure.persistence.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    default-fetch-size: 100
+    default-statement-timeout: 30
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+yapi:
+  port: ${server.port}
+  admin-account: ${YAPI_ADMIN_ACCOUNT:admin@admin.com}
+  admin-password: ${YAPI_ADMIN_PASSWORD:ymfe.org}
+  installed: ${YAPI_INSTALLED:false}
+  jwt:
+    secret: ${YAPI_JWT_SECRET:dev-secret-please-change-in-prod-min-32-chars}
+    ttl-seconds: 604800
+  ldap:
+    enabled: ${YAPI_LDAP_ENABLED:false}
+    server: ${YAPI_LDAP_SERVER:}
+    base-dn: ${YAPI_LDAP_BASE_DN:}
+    bind-password: ${YAPI_LDAP_BIND_PASSWORD:}
+    search-dn: ${YAPI_LDAP_SEARCH_DN:}
+    search-standard: ${YAPI_LDAP_SEARCH_STANDARD:uid}
+  mail:
+    enabled: ${YAPI_MAIL_ENABLED:false}
+    from: ${YAPI_MAIL_FROM:}
+  mock:
+    enabled: true
+    script-timeout-ms: 3000
+  security:
+    cors:
+      # 默认本地 dev 白名单；生产环境必须用环境变量 YAPI_CORS_ORIGINS（逗号分隔）覆盖
+      allowed-origins:
+        - http://localhost:3000
+        - http://localhost:4000
+        - http://localhost:5173
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,mappings,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    mail:
+      enabled: false
+    ldap:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
+    dev.yapi: DEBUG
+    org.springframework.web: INFO
+    org.mybatis: INFO
+    org.mybatis.logging: DEBUG
