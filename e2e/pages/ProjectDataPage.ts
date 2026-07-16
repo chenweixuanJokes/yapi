@@ -13,28 +13,18 @@ export class ProjectDataPage {
 
   async goto() {
     await this.page.goto(`/project/${this.projectId}/data`);
-    await expect(this.page.locator('.ant-select').filter({ hasText: /导入|Swagger|数据/ }).first()).toBeVisible({
-      timeout: 15000,
-    });
+    await expect(this.page.locator('.ant-upload').first()).toBeVisible({ timeout: 15000 });
   }
 
-  /** 选择默认分类（导入接口归入该分类）。 */
-  async selectCategory(name: string) {
-    const select = this.page.locator('.ant-select').filter({ hasText: '请选择数据导入的默认分类' }).first();
-    await select.click();
-    await this.page.getByTitle(name).first().click();
-  }
-
-  /** 上传 swagger 文件并处理可能的 merge 确认弹窗，等待导入处理。 */
+  /** 上传 swagger/openapi 文件并完成导入流程（解析→merge 确认→批量 add）。
+   *  分类需已默认选中（selectCatid）；merge 模式弹确认框。 */
   async uploadSwagger(filePath: string) {
     await this.page.locator('.ant-upload input[type="file"]').first().setInputFiles(filePath);
-    const confirm = this.page.locator('.ant-modal-confirm, .dataImport-confirm').last();
-    try {
-      await confirm.waitFor({ state: 'visible', timeout: 4000 });
-      await confirm.locator('.ant-btn-primary').click();
-    } catch {
-      /* 非 merge 模式无确认框 */
-    }
-    await this.page.waitForTimeout(5000);
+    // merge 确认框在 swagger 解析 + list_by_update 之后弹出（约 8s）
+    const confirm = this.page.locator('.ant-modal-confirm, [class*=dataImport-confirm]').last();
+    await confirm.waitFor({ state: 'visible', timeout: 12000 });
+    await this.page.locator('.ant-modal-confirm-btns .ant-btn-primary, .ant-modal-confirm button').last().click();
+    // 等批量 add 完成
+    await this.page.waitForTimeout(9000);
   }
 }

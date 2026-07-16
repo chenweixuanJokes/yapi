@@ -96,7 +96,7 @@ export default defineConfig({
     chunkSizeWarningLimit: 2000,
     commonjsOptions: {
       // 业务代码 + node_modules 的 CJS 都需处理（React 18 仍是 CJS main）
-      include: [/client\/.*\.js$/, /common\/.*\.js$/, /node_modules/],
+      include: [/client\/.*\.js$/, /common\/.*\.js$/, /exts\/.*\.js$/, /node_modules/],
       requireReturnsDefault: 'preferred',
       transformMixedEsModules: true,
     },
